@@ -1,10 +1,18 @@
 name: CI
 
 on:
-  push:
-    paths-ignore: ['**.md']
   pull_request:
     paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -37,8 +45,8 @@ jobs:
 
     - name: Run tests
       run: |
-        eldev -vT test
         eldev -vT compile --warnings-as-errors
+        eldev -vT test
 
     - name: Lint
       run: |
