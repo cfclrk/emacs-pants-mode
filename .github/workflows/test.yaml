@@ -15,19 +15,16 @@ jobs:
         emacs: ["30.1", "release-snapshot"]
 
     steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
     - name: Set up Emacs
       uses: purcell/setup-emacs@master
       with:
         version: ${{ matrix.emacs }}
 
     - name: Install Eldev
-      run: |
-        curl -fsSL \
-          https://raw.github.com/doublep/eldev/master/webinstall/github-eldev \
-          | sh
-
-    - name: Checkout
-      uses: actions/checkout@v3
+      uses: emacs-eldev/setup-eldev@v1
 
     # Eldev uses its own `user-emacs-directory', so install the grammar
     # through Eldev for the tests to find it.
@@ -38,11 +35,11 @@ jobs:
                 '((python \"https://github.com/tree-sitter/tree-sitter-python\" \"v0.23.6\")))
           (treesit-install-language-grammar 'python))"
 
-    - name: Test the project
+    - name: Run tests
       run: |
         eldev -vT test
         eldev -vT compile --warnings-as-errors
 
-    - name: Lint the project
+    - name: Lint
       run: |
         eldev -T lint
