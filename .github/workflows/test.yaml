@@ -29,6 +29,15 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v3
 
+    # Eldev uses its own `user-emacs-directory', so install the grammar
+    # through Eldev for the tests to find it.
+    - name: Install tree-sitter Python grammar
+      run: |
+        eldev eval "(progn
+          (setq treesit-language-source-alist
+                '((python \"https://github.com/tree-sitter/tree-sitter-python\" \"v0.23.6\")))
+          (treesit-install-language-grammar 'python))"
+
     - name: Test the project
       run: |
         eldev -vT test
