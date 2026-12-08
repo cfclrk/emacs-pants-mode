@@ -1,6 +1,7 @@
-/.cask
 /.eldev
 /Eldev-local
 pants-mode-autoloads.el
-/.agent-shell/
 *.elc
+
+# AI
+/.agent-shell/
